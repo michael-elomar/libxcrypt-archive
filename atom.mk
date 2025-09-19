@@ -1,0 +1,20 @@
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+
+LOCAL_MODULE := libxcrypt
+LOCAL_DESCRIPTION := A simple hashing, encoding, and generation library in C.
+
+LOCAL_CATEGORY_PATH := libs
+
+LOCAL_EXPORT_LDLIBS := \
+	-lxcrypt
+
+# LOCAL_AUTOTOOLS_GENERATE_SCRIPT := autogen.sh
+LOCAL_AUTOTOOLS_VERSION := 4.4.38
+
+LOCAL_AUTOTOOLS_ARCHIVE := libxcrypt-$(LOCAL_AUTOTOOLS_VERSION).tar.xz
+LOCAL_AUTOTOOLS_SUBDIR := $(LOCAL_MODULE)-$(LOCAL_AUTOTOOLS_VERSION)
+
+include $(BUILD_AUTOTOOLS)
+
